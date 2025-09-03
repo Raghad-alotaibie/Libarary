@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Library</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Marquee -->
+    <div class="marquee-container">
+        <marquee class="marquee-text">Welcome to our  Library! Explore thousands of books in various categories.</marquee>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-book-open"></i>
+            <h1> Library</h1>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="home-page">Home</a>
+            <a href="#" class="nav-link" data-page="library-page">Library</a>
+            <a href="#" class="nav-link" data-page="addbook-page">Add Book</a>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <div class="hero">
+            <h1>Welcome to  Library</h1>
+            <p>Discover a world of knowledge with our extensive collection of books</p>
+        </div>
+        
+        <div class="container">
+            <div class="features">
+                <h2>Why Choose Our Library?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-book"></i>
+                        <h3>Wide Selection</h3>
+                        <p>Thousands of books across various categories</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <h3>24/7 Access</h3>
+                        <p>Access our library anytime, anywhere</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-user-friends"></i>
+                        <h3>Community</h3>
+                        <p>Join our community of book lovers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Library Page -->
+    <div id="library-page" class="page">
+        <header>
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <h1> Library</h1>
+            </div>
+            <p class="subtitle">Explore a wide range of books in various categories</p>
+        </header>
+
+        <div class="container">
+            <div class="stats-bar">
+                <div class="stat">
+                    <div class="stat-number" id="books-count">0</div>
+                    <div class="stat-label">Available Books</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="categories-count">0</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Active Readers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="total-views">0</div>
+                    <div class="stat-label">Total Views</div>
+                </div>
+            </div>
+
+            <div class="categories">
+                <button class="category-btn active" data-category="all">
+                    <i class="fas fa-book"></i>
+                    All Books
+                </button>
+                <button class="category-btn" data-category="Academic">
+                    <i class="fas fa-graduation-cap"></i>
+                    Academic
+                </button>
+                <button class="category-btn" data-category="Fiction">
+                    <i class="fas fa-feather"></i>
+                    Fiction
+                </button>
+                <button class="category-btn" data-category="Drama">
+                    <i class="fas fa-theater-masks"></i>
+                    Drama
+                </button>
+                <button class="category-btn" data-category="Political">
+                    <i class="fas fa-landmark"></i>
+                    Political
+                </button>
+                <button class="category-btn" data-category="Non-Fiction">
+                    <i class="fas fa-globe"></i>
+                    Non-Fiction
+                </button>
+                <button class="category-btn" data-category="Philosophy">
+                    <i class="fas fa-brain"></i>
+                    Philosophy
+                </button>
+                <button class="category-btn" data-category="Classic">
+                    <i class="fas fa-monument"></i>
+                    Classic
+                </button>
+                <button class="category-btn" data-category="Literary">
+                    <i class="fas fa-pen-fancy"></i>
+                    Literary
+                </button>
+                <button class="category-btn" data-category="Mystery">
+                    <i class="fas fa-search"></i>
+                    Mystery
+                </button>
+            </div>
+
+            <div class="books-grid" id="books-container">
+                <!-- Books will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Book Page -->
+    <div id="addbook-page" class="page">
+        <header>
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <h1> Library</h1>
+            </div>
+            <p class="subtitle">Add a new book to our collection</p>
+        </header>
+
+        <div class="container">
+            <div class="add-book-form">
+                <h2 class="form-title">Add New Book</h2>
+                <form id="add-book-form">
+                    <div class="form-group">
+                        <label for="book-title">Title</label>
+                        <input type="text" id="book-title" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-author">Author</label>
+                        <input type="text" id="book-author" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-year">Year</label>
+                        <input type="number" id="book-year" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-description">Description</label>
+                        <textarea id="book-description" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-category">Category</label>
+                        <select id="book-category" class="form-select" required>
+                            <option value="">Select a category</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Political">Political</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Philosophy">Philosophy</option>
+                            <option value="Classic">Classic</option>
+                            <option value="Literary">Literary</option>
+                            <option value="Mystery">Mystery</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-image">Cover Image URL</label>
+                        <input type="url" id="book-image" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-status">Status</label>
+                        <select id="book-status" class="form-select" required>
+                            <option value="new">New</option>
+                            <option value="read">Read</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Book</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
